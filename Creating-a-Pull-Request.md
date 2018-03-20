@@ -4,8 +4,8 @@ This is a guide for new users to create and propose changes in EclipseLink via a
 
 #### Prerequisite steps:
 
-* [Setting up EclipseLink](EclipseLink-Setup)
-* [Setting up Eclipse](Eclipse-Setup)
+* [Setting up EclipseLink](Setting-up-EclipseLink)
+* [Setting up Eclipse](Setting-up-Eclipse)
 
 ### Step 1 : EclipseLink BugZilla
 
