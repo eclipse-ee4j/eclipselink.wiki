@@ -69,5 +69,5 @@ If you plan on creating pull requests for previous EclipseLink versions (ie. '2.
 
 #### Next steps:
 
-* [Creating a Pull Request](Pull-Request)
-* [Building EclipseLink](EclipseLink-Build)
+* [Creating a Pull Request](Creating-a-Pull-Request)
+* [Building EclipseLink](Building-EclipseLink)
