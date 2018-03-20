@@ -60,4 +60,4 @@ Note:
 
 #### Next steps:
 
-* [Requesting a code review](Code-Review)
+* [Requesting a Code Review](Code-Review)
