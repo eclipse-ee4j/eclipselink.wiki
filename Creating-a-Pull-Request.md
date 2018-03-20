@@ -30,8 +30,8 @@ Open a [new GitHub issue](https://github.com/eclipse-ee4j/eclipselink/issues/new
 ```git checkout -b <branch>_<github-issue-#>```
 
 Note:
-**&lt;branch&gt;** refers to the origin branch this change will be merged into (ie. master, 2.7, 2.6, ect).
-**&lt;github-issue-#&gt;** refers to the issue number created from Step 2.
+**&lt;branch&gt;**: the origin branch this change will be merged into (ie. master, 2.7, 2.6, ect).
+**&lt;github-issue-#&gt;**: the issue number created from Step 2.
 
 4. Make your proposed changes to EclipseLink source
 
@@ -53,9 +53,13 @@ Note:
 2. Configure your pull request
  - Select **base** as the EclipseLink branch applicable to your commit (ie. master, 2.7, 2.6, ect)
  - Select **compare** as the branch name created from Step 3.3 
- - Click the button **Create pull request** and provide a meaningful description. 
- -  - *Fixes #12345* - indicates that this PR fixes Issue 12345, creates a nice link and will automatically close Issue when PR is merged
- -  - *For issue #12345* - indicates and links the PR to the Issue only (no auto close)
+ - Click the button **Create pull request**
+    - Provide a title with format: [**&lt;branch&gt;**] Bug **&lt;bugzilla-#&gt;**: **&lt;description&gt;**
+       - **&lt;branch&gt;**: the origin branch this pull request will be merged into (ie. master, 2.7, 2.6, ect)
+       - **&lt;bugzilla-#&gt;**: the [EclipseLink Bugzilla bug](https://bugs.eclipse.org/bugs/query.cgi) from Step 1
+       - **&lt;description&gt;**: a simple description, plus the following: 
+         - *Fixes #12345* - indicates that this PR fixes Issue 12345, creates a nice link and will automatically close Issue when PR is merged
+         - *For issue #12345* - indicates and links the PR to the Issue only (no auto close)
 3. Click the button **Create pull request**
 
 #### Next steps:
