@@ -64,6 +64,7 @@ Finally, push the 'master' branch to your fork
 If you plan on creating pull requests for previous EclipseLink versions (ie. '2.6', '2.7'), you will need to checkout these branches into your local repository.
 
 ```git checkout -b 2.7 origin/2.7```
+
 ```git checkout -b 2.6 origin/2.6```
 
 #### Next steps:
