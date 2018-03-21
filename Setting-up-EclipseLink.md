@@ -10,29 +10,29 @@ A suggested name for your fork is:
 
 #### Step 2 : Setting up an inbound/outbound "triangle"
 
-First, create a directory on your local system to hold the source code:
+1. Create a directory on your local system to hold the source code:
 
 ```mkdir eclipselink\```
 
 ```cd eclipselink\```
 
-Clone the main repository onto your local system via this command:
+2. Clone the main repository onto your local system via this command:
 
 ```git clone git@github.com:eclipse-ee4j/eclipselink.git```
 
-Next, setup the second side of the triangle via this command (ensure you change **&lt;github-user-id&gt;** to your GitHub user name (this is your external github.com user):
+3. Setup the second side of the triangle via this command (ensure you change **&lt;github-user-id&gt;** to your GitHub user name (this is your external github.com user):
 
 ```cd eclipselink```
 
 ```git remote add <github-user-id>_fork git@github.com:<github-user-id>/eclipselink.git```
 
-Next, configure the local repository to push your commits to the fork repository you created above:
+4. Configure the local repository to push your commits to the fork repository:
 
 ```git config remote.pushdefault <github-user-id>_fork```
 
 This will now pull from origin and push to your fork repository.
 
-This option requires at least Git 1.8.4. It is also recommended that you configure
+5. (Optional) This option requires at least Git 1.8.4. It is also recommended that you configure
 
 ```git config push.default simple```
 
@@ -40,9 +40,9 @@ unless you are already using Git 2.0 where it is the default. You can check your
 
 ```git --version```
 
-The third side of the triangle is pull requests from your fork repository to the main repository. This will be accomplished when your pull request is merged after a code review.
+6. The third side of the triangle are the pull requests from your fork repository to the main repository. This will be accomplished when your pull request is merged after a code review.
 
-You can run the following command to verify your triangle was created successfully:
+7. You can run the following command to verify your triangle was created successfully:
 
 ```git remote -v```
 
@@ -55,13 +55,13 @@ You should see output similar to the following:
 
 > origin  git@github.com:eclipse-ee4j/eclipselink.git (push)
 
-Finally, push the 'master' branch to your fork
+8. Push the 'master' branch to your fork
 
 ```git push```
 
 #### (Optional) Step 3 : Checking out other EclipseLink branches
 
-If you plan on creating pull requests for previous EclipseLink versions (ie. '2.6', '2.7'), you will need to checkout these branches into your local repository.
+If you plan on creating pull requests for previous EclipseLink versions (ie. '2.6', '2.7'), you will need to checkout these branches into your local repository:
 
 ```git checkout -b 2.7 origin/2.7```
 
