@@ -12,9 +12,9 @@ A suggested name for your fork is:
 
 First, create a directory on your local system to hold the source code:
 
-```mkdir eclipselink\master\```
+```mkdir eclipselink\```
 
-```cd eclipselink\master\```
+```cd eclipselink\```
 
 Clone the main repository onto your local system via this command:
 
