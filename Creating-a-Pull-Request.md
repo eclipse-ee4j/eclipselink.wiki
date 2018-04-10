@@ -27,11 +27,11 @@ Open a [new GitHub issue](https://github.com/eclipse-ee4j/eclipselink/issues/new
 
 3. Create a new feature branch to contain your proposed code change:
 
-```git checkout -b <branch>_<github-issue-#>```
+```git checkout -b <github-issue-#>_<branch>```
 
 Note:
-**&lt;branch&gt;**: the origin branch this change will be merged into (ie. master, 2.7, 2.6, ect).
 **&lt;github-issue-#&gt;**: the issue number created from Step 2.
+**&lt;branch&gt;**: the origin branch this change will be merged into (ie. master, 2.7, 2.6, ect).
 
 4. Make your proposed changes to EclipseLink source
 
