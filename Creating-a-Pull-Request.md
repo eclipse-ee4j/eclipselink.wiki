@@ -19,33 +19,33 @@ Open a [new GitHub issue](https://github.com/eclipse-ee4j/eclipselink/issues/new
 
 1. Navigate to your local directory where EclipseLink source was cloned to:
 
-```cd <local-path>\eclipselink\```
+    ```cd <local-path>\eclipselink\```
 
 2. Verify your current branch is set to the applicable EclipseLink source version (master, 2.7, 2.6, ect):
 
-```git branch``` 
+    ```git branch``` 
 
 3. Create a new feature branch to contain your proposed code change:
 
-```git checkout -b <github-issue-#>_<branch>```
+    ```git checkout -b <github-issue-#>_<branch>```
 
-Note:
-**&lt;github-issue-#&gt;**: the issue number created from Step 2.
-**&lt;branch&gt;**: the origin branch this change will be merged into (ie. master, 2.7, 2.6, ect).
+    Note:
+        **&lt;github-issue-#&gt;**: the issue number created from Step 2.
+        **&lt;branch&gt;**: the origin branch this change will be merged into (ie. master, 2.7, 2.6, ect).
 
 4. Make your proposed changes to EclipseLink source
 
 5. Commit your changes locally
 
-```git commit --signoff -a -m "Bug <bugzilla-#>** - <description>"```
+    ```git commit --signoff -a -m "Bug <bugzilla-#>** - <description>"```
 
-Note:
-**&lt;bugzilla-#&gt;** refers to the [EclipseLink Bugzilla bug](https://bugs.eclipse.org/bugs/query.cgi) from Step 1.
-**&lt;description&gt;** refers to a simple description for the issue being fixed.
+    Note:
+        **&lt;bugzilla-#&gt;** refers to the [EclipseLink Bugzilla bug](https://bugs.eclipse.org/bugs/query.cgi) from Step 1.
+        **&lt;description&gt;** refers to a simple description for the issue being fixed.
 
 6. Push your changes to your fork
 
-```git push -f```
+    ```git push -f```
 
 ### Step 4 : Create a pull request
 
