@@ -3,7 +3,7 @@ This is a guide for new users to setup their EclipseLink dev environment so that
 
 #### Prerequisite steps:
 
-* [Building EclipseLink](Building-EclipseLink)
+* [Setting up EclipseLink](Setting-up-EclipseLink)
 
 ### Step 1 : Download and Install Eclipse IDE
 
@@ -26,4 +26,5 @@ These are necessary classpath variables that must be set in order for many of th
 
 #### Next steps:
 
+* [Building EclipseLink](Building-EclipseLink)
 * [Creating a Pull Request](Creating-a-Pull-Request)
