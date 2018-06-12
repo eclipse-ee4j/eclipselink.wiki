@@ -45,7 +45,7 @@ Open a [new GitHub issue](https://github.com/eclipse-ee4j/eclipselink/issues/new
 
 6. Push your changes to your fork
 
-    ```git push -f```
+    ```git push```
 
 ### Step 4 : Create a pull request
 
