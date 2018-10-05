@@ -34,6 +34,7 @@ Open a [new GitHub issue](https://github.com/eclipse-ee4j/eclipselink/issues/new
         **&lt;branch&gt;**: the origin branch this change will be merged into (ie. master, 2.7, 2.6, ect).
 
 4. Make your proposed changes to EclipseLink source
+    Note: Changing EclipseLink source is most likely not enough for your proposed change. It is generally a good idea to add testing for your change as well. The `eclipselink.jpa.test.jse` test bucket can be used to for simple JUnit testing. Alternatively, you can search for existing tests that are similar to your test and integrate into that bucket. Your code reviewer should be able to suggest a location for your testing if you have questions.
 
 5. Commit your changes locally
 
