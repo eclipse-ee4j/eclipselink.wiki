@@ -14,7 +14,7 @@ EclipseLink utilizes [Bugzilla bug tracker](https://bugs.eclipse.org/bugs/) for 
 
 ### Step 2 : GitHub Issue
 
-Open a [new GitHub issue](https://github.com/eclipse-ee4j/eclipselink/issues/new). This issue will be used to manage your EclipseLink BugZilla bug and all subsequent pull requests you will need.
+Open a [new GitHub issue](https://github.com/eclipse-ee4j/eclipselink/issues/new). This issue will be used to manage your EclipseLink BugZilla bug and all subsequent pull requests you will need (master, 2.7, 2.6, ect).
 
 ### Step 3 : Push changes to your fork
 
