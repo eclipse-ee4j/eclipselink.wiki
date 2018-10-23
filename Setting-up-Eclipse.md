@@ -9,9 +9,9 @@ This is a guide for new users to setup their EclipseLink dev environment so that
 
 ### Step 2 : Import EclipseLink projects
 
-### Step 3 : Project variables to setup
+### Step 3 : Set project variables
 
-These are necessary classpath variables that must be set in order for many of the EclipseLink projects build path to be satisfied. These variables are found within Eclipse via: `Windows > Preferences > Java > Build Path > Classpath Variables`
+These are necessary classpath variables that must be set in order for many of the EclipseLink projects build path to be satisfied. These variables are set within Eclipse via: `Windows > Preferences > Java > Build Path > Classpath Variables`
 
 * Name: ECLIPSELINK_HOME
 
