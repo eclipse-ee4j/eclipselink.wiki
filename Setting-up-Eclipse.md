@@ -15,7 +15,7 @@ These are necessary classpath variables that must be set in order for many of th
 
 * Name: ECLIPSELINK_HOME
 
-  Set this value as the path on your local system from root to the EclipseLink source code (ie. C:/JPA/EL/2.6_WAS/trunk/eclipselink)
+  Set this value as the path on your local system from root to the EclipseLink source code (ie. C:/JPA/EclipseLink/master/trunk/eclipselink)
 
 ### Step 4 : Setup the EclipseLink formatter
 
