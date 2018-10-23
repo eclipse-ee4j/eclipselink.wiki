@@ -4,6 +4,7 @@ This is a guide for new users to create and propose changes in EclipseLink via a
 
 #### Prerequisite steps:
 
+* All committers and contributors must [sign CLA](https://projects.eclipse.org/user/login/sso)
 * [Setting up EclipseLink](Setting-up-EclipseLink)
 * [Setting up Eclipse](Setting-up-Eclipse)
 
