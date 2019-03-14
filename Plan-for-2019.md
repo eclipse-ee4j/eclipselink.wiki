@@ -2,7 +2,7 @@ EclipseLink 3.0.0 (June 2019)
 
 * build based on Maven (PR -> before the end of March)
 * JDK 8 and JDK 11+ supported (done)
-* move JPA-RS specifics out of org.eclipse.persistence.core module (in progress)
+* move JPA-RS specifics out of org.eclipse.persistence.core module (done)
 * remove ANTLR parser from eclipselink.jar
 * remove SDO from eclipselink.jar (done)
 * remove Corba/IIOP from eclipselink.jar (done)
