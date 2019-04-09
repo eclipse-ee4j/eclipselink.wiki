@@ -1,5 +1,3 @@
-# How to build EclipseLink
-
 This is a guide for new users to build EclipseLink locally
 
 ## Table of Contents  
