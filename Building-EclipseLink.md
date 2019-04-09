@@ -32,7 +32,7 @@ This is a guide for new users to build EclipseLink locally
 
 `mvn install`
 
-performs the build and runs SRG tests on inmemory [Apache Derby DB](https://db.apache.org/derby/derby_downloads.html#For+Java+8+and+Higher) with server side tests on [WildFly](https://wildfly.org/downloads/)
+performs the build and runs SRG tests on inmemory [Apache Derby DB](https://db.apache.org/derby/derby_downloads.html#For+Java+8+and+Higher)
 
 
 ### <a name="trbuild"/>Default Travis build
@@ -48,7 +48,7 @@ performs the build including source and javadoc bundles and runs LRG tests on lo
 
 `mvn install -Poracle`
 
-performs the build including [Oracle DB](https://www.oracle.com/database/) specific extensions and runs SRG tests on local [Oracle DB](https://www.oracle.com/database/) with server side tests on [WildFly](https://wildfly.org/downloads/)
+performs the build including [Oracle DB](https://www.oracle.com/database/) specific extensions and runs SRG tests on local [Oracle DB](https://www.oracle.com/database/)
 
 
 ### <a name="cstbuild"/>Customized build
