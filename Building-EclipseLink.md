@@ -32,14 +32,14 @@ This is a guide for new users to build EclipseLink locally
 
 `mvn install`
 
-performs the build and runs tests on inmemory [Apache Derby DB](https://db.apache.org/derby/derby_downloads.html#For+Java+8+and+Higher) with server side tests on [WildFly](https://wildfly.org/downloads/)
+performs the build and runs SRG tests on inmemory [Apache Derby DB](https://db.apache.org/derby/derby_downloads.html#For+Java+8+and+Higher) with server side tests on [WildFly](https://wildfly.org/downloads/)
 
 
 ### <a name="trbuild"/>Default Travis build
 
-`mvn install -Poss-release,mysql`
+`mvn install -Poss-release,mysql,test-lrg`
 
-performs the build including source and javadoc bundles and runs tests on local [Mysql DB](https://dev.mysql.com/downloads/mysql/5.7.html#downloads) with server side tests on [WildFly](https://wildfly.org/downloads/)
+performs the build including source and javadoc bundles and runs LRG tests on local [Mysql DB](https://dev.mysql.com/downloads/mysql/5.7.html#downloads) with server side tests on [WildFly](https://wildfly.org/downloads/)
 
 **NOTE:** Every PR must pass this build before being merged to master
 
@@ -48,16 +48,17 @@ performs the build including source and javadoc bundles and runs tests on local 
 
 `mvn install -Poracle`
 
-performs the build including [Oracle DB](https://www.oracle.com/database/) specific extensions and runs tests on local [Oracle DB](https://www.oracle.com/database/) with server side tests on [WildFly](https://wildfly.org/downloads/)
+performs the build including [Oracle DB](https://www.oracle.com/database/) specific extensions and runs SRG tests on local [Oracle DB](https://www.oracle.com/database/) with server side tests on [WildFly](https://wildfly.org/downloads/)
 
 
 ### <a name="cstbuild"/>Customized build
 
-`mvn install -P<database>,<applicationServer>`
+`mvn install -P<database>,<applicationServer>,<testGroup>`
 
 where .  
 `<database>` = `derby`, `mongo`, `mysql`, `oracle` .  
 `<applicationServer>` = `glassfish`, `weblogic`, `wildfly` .  
+`<testGroup>` = `test-srg`, `test-lrg`
 
 notable system properties:   
 `-Dtest.properties.file=/path/to/someDB.properties` - custom database server related properties .  
