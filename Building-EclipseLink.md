@@ -23,7 +23,7 @@ This is a guide for new users to build EclipseLink locally
 ### Required tools:
 
 * JDK 8 or 11.0.2 ([download](https://www.oracle.com/technetwork/java/javase/downloads/index.html))
-* Apache Maven 3.5.0+ ([download](http://maven.apache.org/download.cgi))
+* Apache Maven 3.6.0+ ([download](http://maven.apache.org/download.cgi))
 
 
 ### <a name="devbuild"/>Default developer build
