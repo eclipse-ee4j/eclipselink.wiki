@@ -14,15 +14,20 @@ This is a guide for new users to build EclipseLink locally
 ### <a name="prereq"/>Prerequisite steps:
 
 * [Set up EclipseLink](Setting-up-EclipseLink)
-* **_(optional)_** Set up local database to run tests on
+* **_(optional)_** Set up local database to run tests on.
+In this case except DB installation, is required prepare test properties file in user home directory. It's possible copy some file from project. See: `buildsystem/mavenize/test.properties` directory.
+Test property files from there are used if there is no any in user home directory. File names are fixed e.g. _el-test.mysql.properties_ for MySQL, _el-test.oracle.properties_ for Oracle DB.
+Test property file has properties like `db.url`, `db.user`, `db.pwd`.....
+
 * **_(optional)_** [Set up Oracle Maven Repository](https://docs.oracle.com/middleware/1221/core/MAVEN/config_maven_repo.htm) - contains [3rd party libraries](https://wiki.eclipse.org/EclipseLink/Dependencies#Third_Party_Dependencies) under [OTN License terms](https://www.oracle.com/technetwork/licenses/standard-license-152015.html)
     * to build [Oracle DB](https://www.oracle.com/database/) specific extensions 
     * to run tests against [Oracle DB](https://www.oracle.com/database/) 
+* **_(optional)_** Server side testing. Currently there is support for WildFly 15.0.1.Final, GlassFish 5.1 and Oracle WebLogic 12.2.1 (must be installed manually). WildFly and GlassFish are installed automatically during Maven build (server tests). Default installation directory for JEE servers is  `~/.eclipselinktests` (must be created).
 * **_(optional)_** Set up local WebLogic ([download](https://www.oracle.com/technetwork/middleware/weblogic/downloads/wls-main-097127.html))
 
 ### Required tools:
 
-* JDK 8 or 11.0.2 ([download](https://www.oracle.com/technetwork/java/javase/downloads/index.html))
+* JDK 8 or 11.0.4 ([download](https://www.oracle.com/technetwork/java/javase/downloads/index.html))
 * Apache Maven 3.6.0+ ([download](http://maven.apache.org/download.cgi))
 
 
@@ -33,13 +38,30 @@ This is a guide for new users to build EclipseLink locally
 performs the build and runs SRG tests on inmemory [Apache Derby DB](https://db.apache.org/derby/derby_downloads.html#For+Java+8+and+Higher)
 
 
-### <a name="trbuild"/>Default Travis build
+### <a name="trbuild"/>Default build with LRG tests (MySQL)
 
-`mvn install -Poss-release,mysql,test-lrg`
+`mvn verify -Pmysql,test-lrg`
 
-performs the build including source and javadoc bundles and runs LRG tests on local [Mysql DB](https://dev.mysql.com/downloads/mysql/5.7.html#downloads) with server side tests on [WildFly](https://wildfly.org/downloads/)
+performs the build including source and javadoc bundles and runs LRG tests on local [Mysql DB](https://dev.mysql.com/downloads/mysql/5.7.html#downloads) without server side tests.
 
-**NOTE:** Every PR must pass this build before being merged to master
+### <a name="trbuild"/>Server side tests (MySQL, WildFly)
+
+`mvn verify -pl :org.eclipse.persistence.jpa.test -P server-test-jpa-lrg1,mysql`
+
+`mvn verify -pl :org.eclipse.persistence.jpa.test -P server-test-jpa-lrg2,mysql`
+
+performs the JPA server side tests on local [Mysql DB](https://dev.mysql.com/downloads/mysql/5.7.html#downloads) and [WildFly](https://wildfly.org/downloads/).
+
+Note: JPA Server side tests are divided into two parts due Travis timeout limit.
+
+
+### <a name="trbuild"/>Default Travis build (MySQL, WildFly)
+
+There are multiple tests called (core, MOXy, JPA, NoSQL, server side, OSGi....). These tests can't be called in single command due limits (timeout, log output) in Travis-CI environment.
+
+See `script` section in `.travis.yml` file.
+
+**NOTE:** Every PR must pass this build before being merged to the master branch.
 
 
 ### <a name="orabuild"/>Oracle DB build
