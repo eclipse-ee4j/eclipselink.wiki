@@ -15,9 +15,10 @@ This is a guide for new users to build EclipseLink locally
 
 * [Set up EclipseLink](Setting-up-EclipseLink)
 * **_(optional)_** Set up local database to run tests on.
-In this case except DB installation, is required prepare test properties file in user home directory. It's possible copy some file from project. See: `buildsystem/mavenize/test.properties` directory.
-Test property files from there are used if there is no any in user home directory. File names are fixed e.g. _el-test.mysql.properties_ for MySQL, _el-test.oracle.properties_ for Oracle DB.
-Test property file has properties like `db.url`, `db.user`, `db.pwd`.....
+In this case except DB installation, is required to prepare test properties file in user home directory. It's possible copy some file from project. See: `buildsystem/mavenize/test.properties` directory.
+
+Test property files from there are used if there is no any in user home directory (default DB connection and JEE server settings). File names are e.g. _el-test.mysql.properties_ for MySQL, _el-test.oracle.properties_ for Oracle DB.
+Test property file has properties like `db.url`, `db.user`, `db.pwd`..... to describe connection to the testing DB. Property file from user home directory has higher priority, that file in `buildsystem/mavenize/test.properties` directory.
 
 * **_(optional)_** [Set up Oracle Maven Repository](https://docs.oracle.com/middleware/1221/core/MAVEN/config_maven_repo.htm) - contains [3rd party libraries](https://wiki.eclipse.org/EclipseLink/Dependencies#Third_Party_Dependencies) under [OTN License terms](https://www.oracle.com/technetwork/licenses/standard-license-152015.html)
     * to build [Oracle DB](https://www.oracle.com/database/) specific extensions 
