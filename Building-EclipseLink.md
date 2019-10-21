@@ -9,7 +9,7 @@ This is a guide for new users to build EclipseLink locally
     * [Customized build](#cstbuild)
 * [EclipseLink 2.x](#antbuild)  
 
-## **!!! Under construction !!!** <a name="mvnbuild"/>EclipseLink 3.0+
+## <a name="mvnbuild"/>EclipseLink 3.0+
 
 ### <a name="prereq"/>Prerequisite steps:
 
