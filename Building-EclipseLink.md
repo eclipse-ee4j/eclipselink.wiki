@@ -40,6 +40,11 @@ Note: This required because Oracle JDBC driver isn't available in Maven Central.
 
 performs the build and runs SRG tests on inmemory [Apache Derby DB](https://db.apache.org/derby/derby_downloads.html#For+Java+8+and+Higher)
 
+### <a name="devbuild_notests"/>Default developer build (without tests)
+
+`mvn install -DskipTests`
+
+performs the build without tests and without Oracle modules
 
 ### <a name="trbuild"/>Default build with LRG tests (MySQL)
 
@@ -47,7 +52,7 @@ performs the build and runs SRG tests on inmemory [Apache Derby DB](https://db.a
 
 performs the build including source and javadoc bundles and runs LRG tests on local [Mysql DB](https://dev.mysql.com/downloads/mysql/5.7.html#downloads) without server side tests.
 
-### <a name="trbuild"/>Server side tests (MySQL, WildFly)
+### <a name="svrbuild"/>Server side tests (MySQL, WildFly)
 
 `mvn verify -pl :org.eclipse.persistence.jpa.test -P server-test-jpa-lrg1,mysql`
 
@@ -57,6 +62,26 @@ performs the JPA server side tests on local [Mysql DB](https://dev.mysql.com/dow
 
 Note: JPA Server side tests are divided into two parts due Travis timeout limit.
 
+### <a name="testbuild"/>Test execution examples
+Core LRG tests (unit + integration) against MySQL DB
+
+`mvn verify -pl :org.eclipse.persistence.core.test -P test-core-lrg,mysql`
+
+and Oracle DB
+
+`mvn verify -pl :org.eclipse.persistence.core.test -P test-core-lrg,oracle`
+
+JPA LRG tests (unit + integration) against MySQL DB
+
+`mvn verify -pl :org.eclipse.persistence.jpa.test -P test-jpa-lrg,mysql`
+
+JPA JSE LRG tests against MySQL DB
+
+`mvn verify -pl :org.eclipse.persistence.jpa.jse.test -Pmysql`
+
+All LRG tests against MySQL DB (!!takes 2-6 hours depends on machine!!)
+
+`mvn verify -Pmysql,test-lrg`
 
 ### <a name="trbuild"/>Default Travis build (MySQL, WildFly)
 
