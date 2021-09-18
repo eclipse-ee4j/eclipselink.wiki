@@ -6,7 +6,8 @@
 ### org.eclipse.persistence.moxy
 * `jaxb.properties` are no longer supported, to create `DynamicJAXBContext`, use:
 ```
-JAXBContext.newInstance(..., ..., Map.of(JAXBContextProperties.MOXY_FACTORY, JAXBContextProperties.Factory.DYNAMIC));
+JAXBContext.newInstance(..., ...,
+    Map.of(JAXBContextProperties.MOXY_FACTORY, JAXBContextProperties.Factory.DYNAMIC));
 ```
 
 ### org.eclipse.persistence.jpars
