@@ -24,6 +24,28 @@ These are necessary classpath variables that must be set in order for many of th
         https://github.com/eclipse-ee4j/eclipselink/tree/master/project-admin/EclipseLink-Eclipse-Format.xml
 3. Click **Apply and Close** to apply this formatter
 
+-----
+
+#### Known issues
+
+```
+The project was not built due to "Build path contains duplicate entry: 'module-info.java' for project 'org.eclipse.persistence.core'". Fix the problem, then try refreshing this project and building it since it may be inconsistent
+```
+
+<details>
+  <summary>Resolution</summary>
+  
+1. Navigate to the `org.eclipse.persistence.core` .classpath
+2. Add `excluding="**/module-info.java"` to the following element in `.classpath`:
+```
+<classpathentry excluding="**/module-info.java" kind="src" output="target/test-classes" path="src/test/java">
+    ...
+</classpathentry>
+```
+</details>
+
+-----
+
 #### Next steps:
 
 * [Building EclipseLink](Building-EclipseLink)
