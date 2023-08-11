@@ -4,7 +4,6 @@ This is a guide for new users to build EclipseLink locally
 * [EclipseLink 3.0+](#mvnbuild)
     * [Prerequisities](#prereq)
     * [Developer build](#devbuild)
-    * [Travis build](#trbuild)
     * [Oracle build](#orabuild)
     * [Customized build](#cstbuild)
 * [EclipseLink 2.x](#antbuild)  
@@ -77,15 +76,6 @@ JPA JSE LRG tests against MySQL DB
 All LRG tests against MySQL DB (!!takes 2-6 hours depends on machine!!)
 
 `mvn verify -Pmysql,test-lrg`
-
-### <a name="trbuild"/>Default Travis build (MySQL, WildFly)
-
-There are multiple tests called (core, MOXy, JPA, NoSQL, server side, OSGi....). These tests can't be called in single command due limits (timeout, log output) in Travis-CI environment.
-
-See `script` section in `.travis.yml` file.
-
-**NOTE:** Every PR must pass this build before being merged to the master branch.
-
 
 ### <a name="orabuild"/>Oracle DB build
 
