@@ -6,7 +6,8 @@ This is a guide for new users to build EclipseLink locally
     * [Developer build](#devbuild)
     * [Oracle build](#orabuild)
     * [Customized build](#cstbuild)
-* [EclipseLink 2.x](#antbuild)  
+* [EclipseLink 2.7.x](#antbuild27)  
+* [EclipseLink 2.x](#antbuild26)  
 
 ## <a name="mvnbuild"/>EclipseLink 3.0+
 
@@ -100,8 +101,142 @@ notable system properties:
 
 See [default property files](https://github.com/rfelcman/eclipselink/tree/Mavenize_EclipseLink/buildsystem/mavenize/test.properties) in the repository for more details about the content of property files.
 
+## <a name="antbuild27"/>EclipseLink 2.7.x
 
-## <a name="antbuild"/>EclipseLink 2.x
+### Introduction
+#### EclipseLink 2.7.x build is based on following technologies:
+ - Apache Ant https://ant.apache.org/
+ - Apache Maven https://maven.apache.org/
+ - Eclipse Tycho https://projects.eclipse.org/projects/technology.tycho
+
+Apache Ant is entry point which calls Maven with some Tycho extensions.
+#### There are three dependency systems used:
+ - manual which is mainly used in the test modules see `extension.lib.external` or `extension.oracle.lib.external` later
+ - Maven is used internally to populate `plugins` directory see https://github.com/eclipse-ee4j/eclipselink/blob/2.7/buildsystem/compdeps/pom.xml
+ - Eclipse P2 is used by internally Tycho compiler see https://github.com/eclipse-ee4j/eclipselink/blob/2.7/buildsystem/compdeps/org.eclipse.persistence.compdeps.p2repo/pom.xml
+
+#### Required initial software and environment
+##### Environment
+Internet connection is needed. It's used by Maven and Eclipse Tycho.
+Ensure that Maven is correctly configured (can download dependencies).
+
+##### Software
+ - JDK 1.8+ (we are using now JDK 21)
+ - Ant 1.10+ (currently 1.10.14)
+ - Maven 3.6+ (currently 3.9.5)
+
+Another required software will be mentioned in the build steps bellow.
+
+##### Environment variables
+Following environment variables has to be specified
+
+`JAVA_HOME=<absolute path to the JDK>`  
+`ANT_HOME=<absolute path to the Ant location>`  
+`M2_HOME=<absolute path to the Maven location>`  
+`PATH` ... add to the system path: JDK tools (java, javac, javadoc...), ant, mvn
+
+Note: Build will check some environment
+
+### Build steps
+Note: All example commands there are taken from Linux/Unix
+1. Create directory for manually downloaded dependencies. You can create or use any directory.  
+For example `mkdir -p $HOME/extension.lib.external`  
+Location will be specified in `build.properties` file.
+
+2. Download into directory from step 1. following jars.  
+`junit-4.13.2.jar` ... test framework  
+`hamcrest-core-1.3.jar` ... test framework  
+`jmockit-1.35.jar` ... used in the tests  
+`jboss-logging-3.4.3.Final.jar`  
+`javax.el-3.0.1-b12.jar`  
+`classmate-1.6.0.jar`  
+`apache-ant-1.10.9-bin.tar.gz`  
+`mysql-connector-java.jar` ... MySQL JDBC driver for a tests  
+See e.g. https://github.com/eclipse-ee4j/eclipselink/blob/2.7/.github/workflows/ant.yml#L62-L70  
+or https://github.com/eclipse-ee4j/eclipselink/blob/2.7/etc/jenkins/init.sh#L20-L32  
+Note: JARs above are used in the EclipseLink test modules
+
+3. Download and unpack Eclipse SDK.  
+`eclipse-SDK-4.10-linux-gtk-x86_64.tar.gz`  
+E.g.  
+`wget -nc https://download.eclipse.org/eclipse/downloads/drops4/R-4.10-201812060815/eclipse-SDK-4.10-linux-gtk-x86_64.tar.gz -O $HOME/extension.lib.external/eclipse-SDK-4.10-linux-gtk-x86_64.tar.gz`  
+`tar -x -z -C $HOME/extension.lib.external -f $HOME/extension.lib.external/eclipse-SDK-4.10-linux-gtk-x86_64.tar.gz`  
+Specified exact version 4.10 is needed. Eclipse SDK is used by Tycho compiler and for the access and creation to P2 repositories.
+
+See e.g. https://github.com/eclipse-ee4j/eclipselink/blob/2.7/.github/workflows/ant.yml#L72  
+or https://github.com/eclipse-ee4j/eclipselink/blob/2.7/etc/jenkins/init.sh#L36
+
+4. Create `build.properties` file in the user home `$HOME` directory  
+Example content (content must reflect current environment)
+```
+extensions.depend.dir=$HOME/extension.lib.external
+junit.lib=$HOME/extension.lib.external/junit-4.13.2.jar:$HOME/extension.lib.external/hamcrest-core-1.3.jar
+eclipse.install.dir=$HOME/extension.lib.external/eclipse  
+jdbc.driver.jar=$HOME/extension.lib.external/mysql-connector-java.jar
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/ecltests?allowPublicKeyRetrieval=true
+db.user=root
+db.pwd=root
+db.platform=org.eclipse.persistence.platform.database.MySQLPlatform
+```
+Comments per each line:  
+`extensions.depend.dir=$HOME/extension.lib.external` ... points to the directory with manually downloaded dependencies from steps 1. 2.  
+`junit.lib=$HOME/extension.lib.external/junit-4.13.2.jar:$HOME/extension.lib.external/hamcrest-core-1.3.jar` ... points to JUnit FW related JARs. It allows in special cases to use different location than `extensions.depend.dir`.  
+`eclipse.install.dir=$HOME/extension.lib.external/eclipse` ... location where Eclipse SDK from step 3. is downloaded and unpacked. Needed for a Tycho build plugins.  
+`jdbc.driver.jar=$HOME/extension.lib.external/mysql-connector-java.jar`  ... JDBC driver used in the tests. Needed for a tests.  
+`db.driver=com.mysql.cj.jdbc.Driver` ... JDBC driver class name. Needed for a tests.  
+`db.url=jdbc:mysql://localhost:3306/ecltests?allowPublicKeyRetrieval=true` ... JDBC URL to the testing DB  
+`db.user=root` ... DB username to the testing DB  
+`db.pwd=root` ... DB password to the testing DB  
+`db.platform=org.eclipse.persistence.platform.database.MySQLPlatform` ... EclipseLink DB platform class. It's related with testing DB vendor. 
+
+Note: DB mentioned above in `db.*` properties doesn't have to be functional/installed for EclipseLink build. Of course, it's needed in case of tests.
+There are mentioned only required properties, but not all of them.
+
+See e.g. https://github.com/eclipse-ee4j/eclipselink/blob/2.7/.github/workflows/ant.yml#L73-L81
+or https://github.com/eclipse-ee4j/eclipselink/blob/2.7/etc/jenkins/init.sh#L40-L52
+
+[optional] 5. Proxy settings for Eclipse SDK
+Create `proxy.ini` file in the user home `$HOME` directory with following content
+```
+org.eclipse.core.net/proxyData/HTTP/host=<PROXY HOSTNAME>
+org.eclipse.core.net/proxyData/HTTPS/host=<PROXY HOSTNAME>
+org.eclipse.core.net/proxyData/HTTPS/hasAuth=true|false
+org.eclipse.core.net/proxyData/HTTP/port=<PROXY PORT>
+org.eclipse.core.net/proxyData/HTTPS/port=<PROXY PORT>
+org.eclipse.core.net/org.eclipse.core.net.hasMigrated=true|fale
+org.eclipse.core.net/nonProxiedHosts=<NON PROXY host>
+org.eclipse.core.net/systemProxiesEnabled=true|fale
+org.eclipse.core.net/proxyData/HTTP/hasAuth=true|fale
+```
+Note: Don't forget to modify right side to reflect current environment.
+
+6. Build EclipseLink
+From the EclipseLink project directory (sources root dir) call:  
+`ant -f antbuild.xml clean build`  
+or for distribution bundles like `eclipselink.zip`  
+`ant -f antbuild.xml clean build`  
+
+For other targets see https://github.com/eclipse-ee4j/eclipselink/blob/2.7/antbuild.xml#L41-L75
+
+### Troubleshooting
+- ensure, that JDK tools, Ant, Maven are on the system path and check versions by: 
+`java -version`  
+`ant -v`  
+`mvn -v`  
+- local P2 repository bug like `Caused by: java.lang.RuntimeException: Failed to load p2 repository with ID `  
+  1. Ensure that Internet connection is functional
+  2. Ensure that Eclipse SDK is available and `eclipse.install.dir` is correctly configured
+  3. Delete corrupted local P2 repositories from:
+     - `<EL PROJECT DIR>/buildsystem/compdeps/org.eclipse.persistence.compdeps/target`
+     - `<EL PROJECT DIR>/buildsystem/compdeps/org.eclipse.persistence.compdeps.internal/target`
+     - `<EL PROJECT DIR>/buildsystem/compdeps/org.eclipse.persistence.compdeps.p2repo/target`
+     - `<EL PROJECT DIR>/buildsystem/compdeps/sun.misc/target`
+     - `<EL PROJECT DIR>/buildsystem/oraclelibs/p2repo`
+     - `<EL PROJECT DIR>/buildsystem/oraclelibs/target`
+
+
+## <a name="antbuild26"/>EclipseLink 2.6 and older
 
 build instructions for older versions can be found @ https://wiki.eclipse.org/EclipseLink/Building#Build
 
