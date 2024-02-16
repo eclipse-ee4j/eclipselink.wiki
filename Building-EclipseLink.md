@@ -121,7 +121,7 @@ Internet connection is needed. It's used by Maven and Eclipse Tycho.
 Ensure that Maven is correctly configured (can download dependencies).
 
 ##### Software
- - JDK 1.8+ (we are using now JDK 21)
+ - JDK 11+ (we are using now JDK 21)
  - Ant 1.10+ (currently 1.10.14)
  - Maven 3.6+ (currently 3.9.5)
 
