@@ -204,10 +204,10 @@ org.eclipse.core.net/proxyData/HTTPS/host=<PROXY HOSTNAME>
 org.eclipse.core.net/proxyData/HTTPS/hasAuth=true|false
 org.eclipse.core.net/proxyData/HTTP/port=<PROXY PORT>
 org.eclipse.core.net/proxyData/HTTPS/port=<PROXY PORT>
-org.eclipse.core.net/org.eclipse.core.net.hasMigrated=true|fale
+org.eclipse.core.net/org.eclipse.core.net.hasMigrated=true|false
 org.eclipse.core.net/nonProxiedHosts=<NON PROXY host>
-org.eclipse.core.net/systemProxiesEnabled=true|fale
-org.eclipse.core.net/proxyData/HTTP/hasAuth=true|fale
+org.eclipse.core.net/systemProxiesEnabled=true|false
+org.eclipse.core.net/proxyData/HTTP/hasAuth=true|false
 ```
 Note: Don't forget to modify right side to reflect current environment.
 
